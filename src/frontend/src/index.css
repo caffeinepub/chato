@@ -1,0 +1,93 @@
+@font-face {
+  font-family: "DM Serif Display";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/assets/fonts/DMSerifDisplay.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "General Sans";
+  font-style: normal;
+  font-weight: 200 700;
+  font-display: swap;
+  src: url("/assets/fonts/GeneralSans.woff2") format("woff2");
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Warm cream/off-white background */
+    --background: 97 0.012 88;
+    --foreground: 18 0.015 130;
+
+    /* Card slightly warmer */
+    --card: 96 0.01 90;
+    --card-foreground: 18 0.015 130;
+
+    --popover: 96 0.01 90;
+    --popover-foreground: 18 0.015 130;
+
+    /* Deep forest green primary */
+    --primary: 35 0.095 148;
+    --primary-foreground: 97 0.012 88;
+
+    --secondary: 88 0.045 145;
+    --secondary-foreground: 25 0.06 140;
+
+    --muted: 93 0.012 100;
+    --muted-foreground: 52 0.025 130;
+
+    /* Soft sage accent */
+    --accent: 85 0.055 148;
+    --accent-foreground: 25 0.065 140;
+
+    --destructive: 50 0.22 25;
+    --destructive-foreground: 97 0.012 88;
+
+    --border: 88 0.025 120;
+    --input: 88 0.025 120;
+    --ring: 35 0.095 148;
+    --radius: 0.25rem;
+
+    --chart-1: 35 0.095 148;
+    --chart-2: 55 0.1 145;
+    --chart-3: 70 0.07 140;
+    --chart-4: 82 0.055 130;
+    --chart-5: 60 0.12 90;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display;
+  }
+}
+
+@layer components {
+  .chat-bubble-bot {
+    @apply bg-accent text-accent-foreground rounded-2xl rounded-tl-sm px-4 py-2.5 text-sm max-w-[85%] shadow-sm;
+  }
+
+  .chat-bubble-user {
+    @apply bg-primary text-primary-foreground rounded-2xl rounded-tr-sm px-4 py-2.5 text-sm max-w-[85%] shadow-sm;
+  }
+
+  .section-label {
+    @apply text-primary text-xs font-medium tracking-widest uppercase font-body mb-3;
+  }
+}
